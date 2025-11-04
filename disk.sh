@@ -17,7 +17,7 @@ LIMIT=90
 
 if (( DIFF >= TRESH || CURR >= LIMIT ));then
 	MSG="Disk usage: $CURR% (was $PREV%) - grew $DIFF%"
-	echo "$(date '+%F %T') $MSG" | tee -a $SCRDRI/disk_watch.log
+	echo "$(date '+%F %T') $MSG" | tee -a $SCRDIR/disk_watch.log
 	curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
 		-d chat_id="${CHAT_ID}" -d text="${MSG}"
 fi
